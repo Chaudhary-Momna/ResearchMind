@@ -10,9 +10,9 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
 api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
-print("KEY FOUND:", bool(api_key))   # terminal mein dekho
+print("KEY FOUND:", bool(api_key))   # Check terminal 
 if not api_key:
-    raise RuntimeError("API key nahi mili. .env file check karo.")
+    raise RuntimeError("API key is not found, check .env file.")
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
